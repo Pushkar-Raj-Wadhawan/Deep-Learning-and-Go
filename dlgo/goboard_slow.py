@@ -67,7 +67,7 @@ class Board():
         self._grid = {}
 
 
-    def place_stones(self, player, point):
+    def place_stone(self, player, point):
         assert self.is_on_grid(point)
         assert self._grid.get(point) is None
         adjacent_same_color = []
@@ -166,7 +166,7 @@ class GameState():
         if not move.is_play:
             return False
         next_board = copy.deepcopy(self.board)
-        next_board.place_stone(player, move)
+        next_board.place_stone(player, move.point)
         new_string = next_board.get_go_string(move.point)
         return new_string.num_liberties == 0
 

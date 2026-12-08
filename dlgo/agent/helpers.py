@@ -5,7 +5,7 @@ def is_point_an_eye(board, point, color):
         return False
     # checking adj stones are same color
     for neighbor in point.neighbors():
-        if board.is_on_grid(neighbor.point):
+        if board.is_on_grid(neighbor):
             neighbor_color = board.get(neighbor)
             if neighbor_color != color:
                 return False
